@@ -1,0 +1,2456 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070B14" />
+  <meta name="description" content="Ömer Ali (@omeraliapps) — Google Play Store'daki Android uygulamaları: Ezana Kaç Dk?, O'Duck Pomodoro ve Mangala." />
+
+  <!-- Favicon & Touch Icon -->
+  <link rel="icon" type="image/png" href="https://play-lh.googleusercontent.com/L2zSzcKisISRMNYNbNLit8DUsBOyjKiMNtlxjdRnSQlCOZOfW7aX1HXNPwR1FslrUw=s256" />
+  <link rel="apple-touch-icon" href="https://play-lh.googleusercontent.com/L2zSzcKisISRMNYNbNLit8DUsBOyjKiMNtlxjdRnSQlCOZOfW7aX1HXNPwR1FslrUw=s256" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ömer Ali — Android Uygulamaları" />
+  <meta property="og:description" content="Fizik mühendisliği okuyan bir geliştirici. Google Play Store'daki Android uygulamalarımı keşfedin." />
+  <meta property="og:image" content="https://play-lh.googleusercontent.com/L2zSzcKisISRMNYNbNLit8DUsBOyjKiMNtlxjdRnSQlCOZOfW7aX1HXNPwR1FslrUw=s256" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Ömer Ali — Android Uygulamaları" />
+  <meta name="twitter:description" content="Fizik mühendisliği okuyan bir geliştirici. Google Play Store'daki Android uygulamalarımı keşfedin." />
+  <meta name="twitter:image" content="https://play-lh.googleusercontent.com/L2zSzcKisISRMNYNbNLit8DUsBOyjKiMNtlxjdRnSQlCOZOfW7aX1HXNPwR1FslrUw=s256" />
+
+  <title>Ömer Ali — Android Uygulamaları</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- QR Code Generator (Gracefully degrades if unavailable) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg-base: #070B14;
+      --bg-elevated: #0B1120;
+      --surface-glass: rgba(15, 23, 42, 0.58);
+      --surface-glass-strong: rgba(11, 17, 32, 0.985);
+      --surface-pill: rgba(255, 255, 255, 0.045);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.16);
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+
+      --accent: #38BDF8;
+      --accent-rgb: 56, 189, 248;
+      --accent-contrast: #041019;
+
+      --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1040px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100dvh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.09), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 85% 20%, rgba(16, 185, 129, 0.05), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 15% 85%, rgba(245, 158, 11, 0.045), transparent 60%),
+        linear-gradient(180deg, #070B14 0%, #090F1D 50%, #070B14 100%);
+      color: var(--text-primary);
+      position: relative;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Animated Ambient Aurora Orbs */
+    .bg-aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.32;
+    }
+
+    .aurora-orb-1 {
+      width: 680px;
+      height: 680px;
+      top: -240px;
+      left: 50%;
+      margin-left: -340px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.48) 0%, rgba(56, 189, 248, 0.12) 42%, transparent 72%);
+    }
+
+    .aurora-orb-2 {
+      width: 580px;
+      height: 580px;
+      top: 12%;
+      right: -190px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.38) 0%, rgba(16, 185, 129, 0.1) 42%, transparent 72%);
+    }
+
+    .aurora-orb-3 {
+      width: 600px;
+      height: 600px;
+      bottom: -210px;
+      left: -180px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.32) 0%, rgba(245, 158, 11, 0.08) 42%, transparent 72%);
+    }
+
+    /* Ambient Floating Particles Canvas */
+    .bg-particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.72;
+    }
+
+    /* Subtle Dot Grid Texture */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+    }
+
+    /* Entrance & Subtle Pulse Animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes ringGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.1),
+          0 14px 36px -10px rgba(56, 189, 248, 0.3);
+      }
+      50% {
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.18),
+          0 16px 46px -8px rgba(16, 185, 129, 0.4);
+      }
+    }
+
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 20px 20px 44px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, a {
+      font-family: inherit;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Top Header */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-btn.is-active {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.22s var(--ease-out), color 0.22s var(--ease-out), background-color 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+    }
+
+    .header-share-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      background: rgba(30, 41, 59, 0.72);
+      transform: translateY(-1px);
+    }
+
+    .header-share-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Hero / Profile Section */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 8px 0 36px;
+      max-width: 600px;
+      margin: 0 auto;
+      animation: fadeSlideUp 0.65s var(--ease-out) both;
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.65), rgba(16, 185, 129, 0.45), rgba(245, 158, 11, 0.55));
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 14px 36px -10px rgba(56, 189, 248, 0.3);
+      margin-bottom: 18px;
+      animation: ringGlow 6s ease-in-out infinite;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1E293B, #0F172A);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+    }
+
+    .avatar-inner.is-fallback .avatar-img {
+      display: none;
+    }
+
+    .avatar-inner.is-fallback .avatar-fallback {
+      display: flex;
+    }
+
+    .profile-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4.2vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .profile-handle {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .profile-bio {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 460px;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    /* Social Row */
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.25s var(--ease-out), color 0.25s var(--ease-out), background-color 0.25s var(--ease-out), transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+    }
+
+    .social-link:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(30, 41, 59, 0.78);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px -8px rgba(56, 189, 248, 0.28);
+    }
+
+    .social-link svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Apps Section */
+    .apps-section {
+      width: 100%;
+      margin-bottom: 44px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 0 2px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .section-count {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .page-shell {
+        padding: 28px 28px 52px;
+      }
+
+      .hero {
+        padding: 12px 0 44px;
+      }
+
+      .apps-grid {
+        grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+        gap: 22px;
+      }
+    }
+
+    /* App Card with Dynamic --accent Glow */
+    .app-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      overflow: hidden;
+      isolation: isolate;
+      transition:
+        transform 0.32s var(--ease-out),
+        border-color 0.32s var(--ease-out),
+        box-shadow 0.32s var(--ease-out),
+        background-color 0.32s var(--ease-out);
+    }
+
+    .app-card.is-animated {
+      animation: fadeSlideUp 0.6s var(--ease-out) both;
+      animation-delay: calc(var(--card-index, 0) * 90ms + 120ms);
+    }
+
+    /* Interactive cursor-tracking + top ambient radial glow */
+    .app-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(320px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(var(--accent-rgb), 0.22), transparent 68%),
+        radial-gradient(360px circle at 50% -15%, rgba(var(--accent-rgb), 0.2), transparent 72%);
+      opacity: 0.32;
+      transition: opacity 0.35s var(--ease-out);
+      pointer-events: none;
+    }
+
+    /* Subtle top edge highlight line */
+    .app-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.8), transparent);
+      opacity: 0.25;
+      transition: opacity 0.35s var(--ease-out), left 0.35s var(--ease-out), right 0.35s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .app-card:hover,
+    .app-card:focus-within {
+      transform: translateY(-4px);
+      border-color: rgba(var(--accent-rgb), 0.48);
+      background: rgba(17, 25, 45, 0.72);
+      box-shadow:
+        0 20px 44px -18px rgba(var(--accent-rgb), 0.32),
+        0 8px 24px -12px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(var(--accent-rgb), 0.22);
+    }
+
+    .app-card:hover::before,
+    .app-card:focus-within::before {
+      opacity: 1;
+    }
+
+    .app-card:hover::after,
+    .app-card:focus-within::after {
+      opacity: 0.9;
+      left: 10%;
+      right: 10%;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .app-icon-wrap {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      background: rgba(var(--accent-rgb), 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        0 10px 24px -8px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(var(--accent-rgb), 0.15);
+      transition: transform 0.32s var(--ease-out), box-shadow 0.32s var(--ease-out);
+    }
+
+    .app-card:hover .app-icon-wrap {
+      transform: scale(1.03);
+      box-shadow:
+        0 12px 28px -8px rgba(var(--accent-rgb), 0.35),
+        0 0 0 1px rgba(var(--accent-rgb), 0.35);
+    }
+
+    .app-icon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-icon-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent-contrast);
+      background: var(--accent);
+    }
+
+    .app-icon-wrap.is-fallback .app-icon-img {
+      display: none;
+    }
+
+    .app-icon-wrap.is-fallback .app-icon-fallback {
+      display: flex;
+    }
+
+    .category-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.11);
+      border: 1px solid rgba(var(--accent-rgb), 0.26);
+      white-space: nowrap;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.915rem;
+      line-height: 1.56;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 22px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.065);
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-play-primary {
+      position: relative;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 600;
+      letter-spacing: 0.005em;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: background-color 0.26s var(--ease-out), border-color 0.26s var(--ease-out), color 0.26s var(--ease-out), box-shadow 0.26s var(--ease-out), transform 0.22s var(--ease-out);
+    }
+
+    .btn-play-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
+      transform: translateX(-120%);
+      transition: transform 0.65s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .btn-play-primary:hover::after {
+      transform: translateX(120%);
+    }
+
+    .btn-play-primary svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--accent);
+      transition: color 0.24s var(--ease-out), transform 0.24s var(--ease-out);
+    }
+
+    .app-card:hover .btn-play-primary {
+      background: rgba(var(--accent-rgb), 0.16);
+      border-color: rgba(var(--accent-rgb), 0.44);
+    }
+
+    .btn-play-primary:hover {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: var(--accent-contrast);
+      box-shadow: 0 10px 24px -6px rgba(var(--accent-rgb), 0.55);
+      transform: translateY(-1px);
+    }
+
+    .btn-play-primary:hover svg {
+      color: var(--accent-contrast);
+      transform: scale(1.08);
+    }
+
+    .btn-details {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 11px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.065);
+      color: var(--text-muted);
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.22s var(--ease-out), border-color 0.22s var(--ease-out), background-color 0.22s var(--ease-out);
+    }
+
+    .btn-details svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.22s var(--ease-out);
+    }
+
+    .btn-details:hover,
+    .app-card:hover .btn-details {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .app-card:hover .btn-details svg {
+      transform: translateX(2px);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.055);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* Modal / Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(3, 7, 18, 0.74);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-out), visibility 0.28s var(--ease-out);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-glass-strong);
+      border: 1px solid rgba(var(--accent-rgb), 0.3);
+      border-bottom: none;
+      border-radius: 26px 26px 0 0;
+      box-shadow:
+        0 -16px 48px -12px rgba(0, 0, 0, 0.75),
+        0 0 60px -20px rgba(var(--accent-rgb), 0.3);
+      overflow: hidden;
+      isolation: isolate;
+      transform: translateY(100%);
+      transition: transform 0.34s var(--ease-out), opacity 0.28s var(--ease-out);
+    }
+
+    .modal-backdrop.is-open .modal-panel {
+      transform: translateY(0);
+    }
+
+    /* Ambient top light inside modal */
+    .modal-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 340px;
+      z-index: -1;
+      background: radial-gradient(
+        ellipse 110% 240px at 50% -20px,
+        rgba(var(--accent-rgb), 0.2) 0%,
+        rgba(var(--accent-rgb), 0.08) 42%,
+        rgba(var(--accent-rgb), 0.02) 68%,
+        transparent 88%
+      );
+      pointer-events: none;
+    }
+
+    .modal-panel::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.9), transparent);
+      pointer-events: none;
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: 11px auto 4px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 24px;
+      }
+
+      .modal-panel {
+        border-bottom: 1px solid rgba(var(--accent-rgb), 0.3);
+        border-radius: 26px;
+        max-height: 86dvh;
+        transform: translateY(14px) scale(0.96);
+        opacity: 0;
+      }
+
+      .modal-backdrop.is-open .modal-panel {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+
+      .sheet-handle {
+        display: none;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 22px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .modal-header {
+        padding: 24px 26px 18px;
+      }
+    }
+
+    .modal-icon-wrap {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: rgba(var(--accent-rgb), 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 24px -8px rgba(var(--accent-rgb), 0.35);
+    }
+
+    .modal-title-group {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--text-primary);
+      margin-bottom: 7px;
+    }
+
+    .modal-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(255, 255, 255, 0.11);
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+      transform: rotate(90deg);
+    }
+
+    .modal-close-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .modal-body {
+      padding: 18px 22px 24px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .modal-body {
+        padding: 20px 26px 26px;
+      }
+    }
+
+    .modal-desc {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .modal-block-title {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 11px;
+    }
+
+    .features-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 0.91rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .feature-check {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: rgba(var(--accent-rgb), 0.14);
+      border: 1px solid rgba(var(--accent-rgb), 0.34);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .feature-check svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* QR Code Section */
+    .qr-section[hidden] {
+      display: none !important;
+    }
+
+    .mobile-qr-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .mobile-qr-toggle:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+    }
+
+    .mobile-qr-toggle svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+    }
+
+    .qr-box {
+      display: none;
+      align-items: center;
+      gap: 16px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(var(--accent-rgb), 0.22);
+      margin-top: 10px;
+    }
+
+    .qr-box.is-visible-mobile {
+      display: flex;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-qr-toggle {
+        display: none;
+      }
+
+      .qr-box {
+        display: flex;
+        margin-top: 0;
+      }
+    }
+
+    .qr-canvas-frame {
+      width: 104px;
+      height: 104px;
+      padding: 8px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    .qr-canvas-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-text {
+      min-width: 0;
+    }
+
+    .qr-caption {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .qr-subcaption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Modal Footer Actions */
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .btn-modal-primary {
+      width: 100%;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 12px 28px -8px rgba(var(--accent-rgb), 0.55);
+      transition: transform 0.22s var(--ease-out), filter 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+    }
+
+    .btn-modal-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 16px 34px -8px rgba(var(--accent-rgb), 0.65);
+    }
+
+    .btn-modal-primary svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .modal-secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-modal-secondary {
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .btn-modal-secondary:hover {
+      background: rgba(255, 255, 255, 0.095);
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-modal-secondary svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(24px, env(safe-area-inset-bottom, 24px));
+      z-index: 200;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.26s var(--ease-out), opacity 0.26s var(--ease-out), visibility 0.26s;
+    }
+
+    .toast.is-visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .toast svg {
+      width: 16px;
+      height: 16px;
+      color: #10B981;
+      flex-shrink: 0;
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .app-card:hover,
+      .app-card:focus-within,
+      .social-link:hover,
+      .header-share-btn:hover,
+      .btn-play-primary:hover,
+      .btn-modal-primary:hover,
+      .btn-modal-secondary:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-aurora" aria-hidden="true">
+    <div class="aurora-orb aurora-orb-1"></div>
+    <div class="aurora-orb aurora-orb-2"></div>
+    <div class="aurora-orb aurora-orb-3"></div>
+  </div>
+  <canvas class="bg-particles" id="bgParticles" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Top Header -->
+    <header class="site-header">
+      <div class="lang-switch" role="group" aria-label="Dil seçimi / Language switcher">
+        <button type="button" class="lang-btn" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="header-share-btn" id="pageShareBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        <span id="pageShareLabel">Paylaş</span>
+      </button>
+    </header>
+
+    <main>
+      <!-- Profile Hero -->
+      <section class="hero" aria-labelledby="profileName">
+        <div class="avatar-ring">
+          <div class="avatar-inner" id="avatarInner">
+            <img id="profileAvatar" class="avatar-img" src="" alt="" loading="lazy" />
+            <span id="avatarFallback" class="avatar-fallback" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <h1 class="profile-name" id="profileName"></h1>
+        <p class="profile-handle" id="profileHandle"></p>
+        <p class="profile-bio" id="profileBio"></p>
+
+        <nav class="social-row" id="socialRow" aria-label="Sosyal medya ve iletişim bağlantıları"></nav>
+      </section>
+
+      <!-- Applications Grid -->
+      <section class="apps-section" aria-labelledby="appsSectionTitle">
+        <div class="section-header">
+          <h2 class="section-title" id="appsSectionTitle">Uygulamalarım</h2>
+          <span class="section-count" id="appsCountBadge"></span>
+        </div>
+        <div class="apps-grid" id="appsGrid"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p id="footerText">© 2026 Ömer Ali</p>
+    </footer>
+  </div>
+
+  <!-- App Detail Modal / Bottom Sheet -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-panel" id="modalPanel" role="dialog" aria-modal="true" aria-labelledby="modalAppTitle">
+      <div class="sheet-handle" id="sheetHandle" aria-hidden="true"></div>
+
+      <div class="modal-header" id="modalHeader">
+        <div class="modal-icon-wrap" id="modalIconWrap">
+          <img id="modalAppIcon" class="app-icon-img" src="" alt="" loading="lazy" />
+          <span id="modalIconFallback" class="app-icon-fallback" aria-hidden="true"></span>
+        </div>
+        <div class="modal-title-group">
+          <h2 class="modal-title" id="modalAppTitle"></h2>
+          <span class="category-badge" id="modalCategoryBadge"></span>
+        </div>
+        <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <p class="modal-desc" id="modalAppDesc"></p>
+
+        <div>
+          <h3 class="modal-block-title" id="modalFeaturesHeading">Öne Çıkan Özellikler</h3>
+          <ul class="features-list" id="modalFeaturesList"></ul>
+        </div>
+
+        <div class="qr-section" id="modalQrSection" hidden>
+          <button type="button" class="mobile-qr-toggle" id="mobileQrToggle" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <path d="M14 14h3v3h-3z"></path>
+              <path d="M20 14v.01"></path>
+              <path d="M14 20h.01"></path>
+              <path d="M17 17h4v4h-4z"></path>
+            </svg>
+            <span id="mobileQrToggleText">QR Kodu Göster</span>
+          </button>
+
+          <div class="qr-box" id="modalQrBox">
+            <div class="qr-canvas-frame" id="modalQrContainer" aria-hidden="true"></div>
+            <div class="qr-text">
+              <div class="qr-caption" id="modalQrCaption">Telefondan okutup indir</div>
+              <div class="qr-subcaption" id="modalQrSubcaption">Telefon kameranızla QR kodu okutarak doğrudan Google Play sayfasına gidin.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-modal-primary" id="modalPlayBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.334V3.148c0-.535.242-1.014.609-1.334zm11.244 11.245l2.742 2.742-11.258 6.447 8.516-9.189zm3.822-2.188l2.228 1.276c.887.508.887 1.798 0 2.306l-2.228 1.276-3.035-2.429 3.035-2.429zM6.337 1.752l11.258 6.447-2.742 2.742-8.516-9.189z"></path>
+            </svg>
+            <span id="modalPlayLabel">Google Play'de Aç</span>
+          </a>
+          <div class="modal-secondary-row">
+            <button type="button" class="btn-modal-secondary" id="modalShareBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              <span id="modalShareLabel">Paylaş</span>
+            </button>
+            <button type="button" class="btn-modal-secondary" id="modalCopyBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="modalCopyLabel">Linki Kopyala</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">Link kopyalandı!</span>
+  </div>
+
+  <script>
+    /* =========================================================================
+       KOLAY DÜZENLENEBİLİR YAPILANDIRMA (CONFIG)
+       Yeni uygulama veya sosyal medya eklemek için sadece bu objeyi güncelleyin.
+       ========================================================================= */
+    const CONFIG = {
+      profile: {
+        name: "Ömer Ali",
+        handle: "@omeraliapps",
+        avatarUrl: "https://play-lh.googleusercontent.com/L2zSzcKisISRMNYNbNLit8DUsBOyjKiMNtlxjdRnSQlCOZOfW7aX1HXNPwR1FslrUw=s256",
+        bio: {
+          tr: "Fizik mühendisliği okuyan bir geliştirici",
+          en: "Physics engineering student & indie Android developer"
+        },
+        footer: {
+          tr: "© 2026 Ömer Ali",
+          en: "© 2026 Ömer Ali"
+        }
+      },
+
+      /* url alanı boş ("") bırakılan öğeler arayüzde otomatik olarak gizlenir */
+      socials: [
+        {
+          id: "google-play",
+          label: { tr: "Google Play", en: "Google Play" },
+          url: "https://play.google.com/store/apps/dev?id=5963432480792324022"
+        },
+        {
+          id: "email",
+          label: { tr: "E-posta", en: "Email" },
+          url: "" // Örnek: "mailto:iletisim@ornek.com"
+        },
+        {
+          id: "github",
+          label: { tr: "GitHub", en: "GitHub" },
+          url: "" // Örnek: "https://github.com/kullaniciadi"
+        },
+        {
+          id: "instagram",
+          label: { tr: "Instagram", en: "Instagram" },
+          url: "" // Örnek: "https://instagram.com/kullaniciadi"
+        },
+        {
+          id: "x",
+          label: { tr: "X", en: "X" },
+          url: "" // Örnek: "https://x.com/kullaniciadi"
+        }
+      ],
+
+      apps: [
+        {
+          id: "namazvakti",
+          name: {
+            tr: "Ezana Kaç Dk? — Namaz Vakti",
+            en: "Ezana Kaç Dk? — Prayer Times"
+          },
+          playUrl: "https://play.google.com/store/apps/details?id=com.omer.namazvakti",
+          iconUrl: "https://play-lh.googleusercontent.com/1uHgxOXFc2AmHfvq50XZWH_RvGYDcaMm11d_3YxjjAaAuv6JpFeFzXT8wtkLpHO2sCVqcUHWEukphb1WMk6vgQ=s256",
+          accentColor: "#10B981",
+          category: {
+            tr: "Yaşam",
+            en: "Lifestyle"
+          },
+          tags: {
+            tr: ["Ücretsiz", "Çevrimdışı", "Hatırlatıcı"],
+            en: ["Free", "Offline", "Reminders"]
+          },
+          shortDesc: {
+            tr: "Bir sonraki ezan vaktine kalan süreyi anında gösteren sade, hızlı ve göz yormayan namaz vakti takipçisi.",
+            en: "A clean, fast, and distraction-free prayer time countdown showing how many minutes remain until the next adhan."
+          },
+          fullDesc: {
+            tr: "Ezana Kaç Dk?, karmaşık ekranlar ve gereksiz kalabalık olmadan günlük namaz vakitlerini takip etmeniz için tasarlandı. Bir sonraki vakte kalan süreyi tek bakışta görebilir, vakit bildirimleriyle gününüzü düzenli biçimde planlayabilirsiniz.",
+            en: "Ezana Kaç Dk? is built to help you follow daily prayer times without cluttered menus or visual noise. Check the live countdown to the next prayer at a glance and stay on schedule with timely notifications."
+          },
+          features: {
+            tr: [
+              "Bir sonraki ezan vaktine kalan süreyi anlık gösteren net geri sayım",
+              "Vakit öncesi ve vakit girişinde özelleştirilebilir hatırlatma bildirimleri",
+              "Hızlı açılan, sade ve pil dostu modern arayüz",
+              "İnternet bağlantısı olmadan da güncel vakitleri güvenle görüntüleme"
+            ],
+            en: [
+              "Clear live countdown showing exact minutes remaining until the next prayer",
+              "Customizable notification reminders before and at prayer times",
+              "Lightweight, fast-loading, and battery-friendly modern interface",
+              "Reliable offline access so you can check schedules without internet"
+            ]
+          }
+        },
+        {
+          id: "oduck",
+          name: {
+            tr: "O'Duck: Pomodoro & Odak Sayacı",
+            en: "O'Duck: Pomodoro & Focus Timer"
+          },
+          playUrl: "https://play.google.com/store/apps/details?id=com.omerali.oduck",
+          iconUrl: "https://play-lh.googleusercontent.com/7ND311hMupt-E0HmmEqsheVMX6SHhs9zhdqKrq0oG_qkfOPtH57xUeOfJOF3v_DKsq1MNWqFq9r5v60JgA2KHA=s256",
+          accentColor: "#F59E0B",
+          category: {
+            tr: "Üretkenlik",
+            en: "Productivity"
+          },
+          tags: {
+            tr: ["Ücretsiz", "Pomodoro", "Odaklanma"],
+            en: ["Free", "Pomodoro", "Focus"]
+          },
+          shortDesc: {
+            tr: "Pomodoro tekniğiyle ders ve çalışma seanslarınızı keyifli hale getiren, dikkat dağıtmayan odak sayacı.",
+            en: "A charming, distraction-free Pomodoro focus timer that helps you stay consistent during study and work sessions."
+          },
+          fullDesc: {
+            tr: "O'Duck, Pomodoro yöntemini sıcak ve sade bir tasarımla buluşturur. Odaklanma blokları ile mola sürelerinizi dengeli biçimde yönetmenize, çalışma ritminizi korumanıza ve dikkatinizi dağıtmadan hedeflerinize ulaşmanıza yardımcı olur.",
+            en: "O'Duck pairs the proven Pomodoro technique with a warm, minimal experience. Structure your deep work intervals and short breaks effortlessly so you can keep momentum without feeling overwhelmed."
+          },
+          features: {
+            tr: [
+              "Esnek Pomodoro odaklanma ve mola süresi yönetimi",
+              "Dikkat dağıtmayan, sevimli ve dingin çalışma atmosferi",
+              "Günlük çalışma ve odak oturumlarını düzenli takip etme",
+              "Tek dokunuşla hızlı başlatma ve sade kontrol akışı"
+            ],
+            en: [
+              "Flexible Pomodoro focus blocks and balanced break scheduling",
+              "Warm, friendly, and clutter-free focus environment",
+              "Simple tracking to keep your daily study and work sessions consistent",
+              "One-tap start with clean, effortless timer controls"
+            ]
+          }
+        },
+        {
+          id: "mangala",
+          name: {
+            tr: "Mangala - Online & İnternetsiz",
+            en: "Mangala - Online & Offline"
+          },
+          playUrl: "https://play.google.com/store/apps/details?id=com.omerali.mangala",
+          iconUrl: "https://play-lh.googleusercontent.com/IgcTfhzWG90CFbgkRGF86GLmafMPEnmfHCLexLS0SDVxazSs1XtXbV72WN9IakvD0tbKg5hUrTE7nhmLfAoCFg=s256",
+          accentColor: "#38BDF8",
+          category: {
+            tr: "Masa Oyunu",
+            en: "Board Game"
+          },
+          tags: {
+            tr: ["Ücretsiz", "Online", "İnternetsiz"],
+            en: ["Free", "Online", "Offline"]
+          },
+          shortDesc: {
+            tr: "Köklü Türk zeka ve strateji oyunu Mangala'yı gerçek rakiplerle online veya internetsiz olarak oynayın.",
+            en: "Play the traditional Turkish strategy board game Mangala online against real opponents or offline anytime."
+          },
+          fullDesc: {
+            tr: "Yüzyıllardır oynanan geleneksel Türk strateji oyunu Mangala, modern ve akıcı bir mobil deneyimle cebinizde. İster çevrimiçi eşleşmelerle gerçek oyunculara meydan okuyun, ister internet olmadan bota karşı ya da aynı cihazda arkadaşınızla oynayın.",
+            en: "Experience the centuries-old Turkish strategy game Mangala with smooth, modern gameplay. Challenge real opponents in online matches, practice offline against AI, or play head-to-head with a friend on the same device."
+          },
+          features: {
+            tr: [
+              "Geleneksel Mangala kurallarına sadık, akıcı strateji oynanışı",
+              "Gerçek oyuncularla çevrimiçi (online) eşleşme desteği",
+              "İnternetsiz ortamda yapay zekaya karşı veya iki kişilik oynama",
+              "Net tahta tasarımı ve kolay anlaşılır hamle akışı"
+            ],
+            en: [
+              "Authentic traditional Mangala rules with smooth, responsive gameplay",
+              "Online matchmaking against real players",
+              "Offline play against AI bots or local two-player mode",
+              "Crisp board layout with clear, intuitive move animations"
+            ]
+          }
+        }
+
+        /* ---------------------------------------------------------------------
+           YENİ UYGULAMA EKLEME ŞABLONU (Kopyalayıp virgül ekleyerek kullanın)
+           ---------------------------------------------------------------------
+        ,
+        {
+          id: "yeni-uygulama",
+          name: {
+            tr: "Uygulama Adı",
+            en: "App Name"
+          },
+          playUrl: "https://play.google.com/store/apps/details?id=com.omerali.paketadi",
+          iconUrl: "https://play-lh.googleusercontent.com/...",
+          accentColor: "#A855F7",
+          category: {
+            tr: "Araçlar",
+            en: "Tools"
+          },
+          tags: {
+            tr: ["Ücretsiz", "Çevrimdışı"],
+            en: ["Free", "Offline"]
+          },
+          shortDesc: {
+            tr: "Uygulamanız için 1-2 satırlık kısa ve çekici açıklama.",
+            en: "A concise 1-2 line description for your app."
+          },
+          fullDesc: {
+            tr: "Modal içinde görünecek daha kapsamlı Türkçe açıklama.",
+            en: "A more detailed English description shown inside the modal."
+          },
+          features: {
+            tr: [
+              "Birinci öne çıkan özellik",
+              "İkinci öne çıkan özellik",
+              "Üçüncü öne çıkan özellik"
+            ],
+            en: [
+              "First key feature",
+              "Second key feature",
+              "Third key feature"
+            ]
+          }
+        }
+        */
+      ]
+    };
+
+    /* =========================================================================
+       STATİK ARAYÜZ METİNLERİ (TR / EN)
+       ========================================================================= */
+    const UI_STRINGS = {
+      tr: {
+        pageTitle: `${CONFIG.profile.name} — Android Uygulamaları`,
+        share: "Paylaş",
+        appsHeading: "Uygulamalarım",
+        appsCount: (n) => `${n} Uygulama`,
+        getOnPlay: "Google Play'de İndir",
+        openOnPlay: "Google Play'de Aç",
+        details: "Detaylar",
+        featuresHeading: "Öne Çıkan Özellikler",
+        copyLink: "Linki Kopyala",
+        copiedToast: "Link kopyalandı!",
+        close: "Kapat",
+        qrCaption: "Telefondan okutup indir",
+        qrSubcaption: "Telefon kameranızla QR kodu okutarak doğrudan Google Play sayfasına gidin.",
+        showQr: "QR Kodu Göster",
+        hideQr: "QR Kodu Gizle",
+        socialNavLabel: "Sosyal medya ve iletişim bağlantıları",
+        sharePageText: `${CONFIG.profile.name} — Google Play Store'daki Android uygulamalarım`
+      },
+      en: {
+        pageTitle: `${CONFIG.profile.name} — Android Apps`,
+        share: "Share",
+        appsHeading: "My Apps",
+        appsCount: (n) => `${n} ${n === 1 ? "App" : "Apps"}`,
+        getOnPlay: "Get it on Google Play",
+        openOnPlay: "Open on Google Play",
+        details: "Details",
+        featuresHeading: "Key Features",
+        copyLink: "Copy Link",
+        copiedToast: "Link copied!",
+        close: "Close",
+        qrCaption: "Scan with phone to install",
+        qrSubcaption: "Point your phone camera at the QR code to open the Google Play listing directly.",
+        showQr: "Show QR Code",
+        hideQr: "Hide QR Code",
+        socialNavLabel: "Social media and contact links",
+        sharePageText: `${CONFIG.profile.name} — My Android apps on Google Play`
+      }
+    };
+
+    /* =========================================================================
+       INLINE SVG İKONLAR
+       ========================================================================= */
+    const ICONS = {
+      play: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.334V3.148c0-.535.242-1.014.609-1.334zm11.244 11.245l2.742 2.742-11.258 6.447 8.516-9.189zm3.822-2.188l2.228 1.276c.887.508.887 1.798 0 2.306l-2.228 1.276-3.035-2.429 3.035-2.429zM6.337 1.752l11.258 6.447-2.742 2.742-8.516-9.189z"></path></svg>`,
+      arrowRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>`,
+      check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
+      socials: {
+        "google-play": `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.334V3.148c0-.535.242-1.014.609-1.334zm11.244 11.245l2.742 2.742-11.258 6.447 8.516-9.189zm3.822-2.188l2.228 1.276c.887.508.887 1.798 0 2.306l-2.228 1.276-3.035-2.429 3.035-2.429zM6.337 1.752l11.258 6.447-2.742 2.742-8.516-9.189z"></path></svg>`,
+        email: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>`,
+        github: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.63 22.41c.57.1.78-.25.78-.55v-2.13c-3.19.69-3.86-1.35-3.86-1.35-.52-1.33-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.73-1.53-2.55-.29-5.23-1.27-5.23-5.67 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .5z"></path></svg>`,
+        instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`,
+        x: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>`,
+        link: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>`
+      }
+    };
+
+    /* =========================================================================
+       UYGULAMA DURUMU & YARDIMCI FONKSİYONLAR
+       ========================================================================= */
+    const STORAGE_KEY = "omerali_apps_lang";
+    let currentLang = detectInitialLang();
+    let activeAppId = null;
+    let pushedModalHistory = false;
+    let lastFocusedElement = null;
+    let toastTimer = null;
+    let mobileQrOpen = false;
+
+    const els = {
+      langBtns: document.querySelectorAll(".lang-btn"),
+      pageShareBtn: document.getElementById("pageShareBtn"),
+      pageShareLabel: document.getElementById("pageShareLabel"),
+      avatarInner: document.getElementById("avatarInner"),
+      profileAvatar: document.getElementById("profileAvatar"),
+      avatarFallback: document.getElementById("avatarFallback"),
+      profileName: document.getElementById("profileName"),
+      profileHandle: document.getElementById("profileHandle"),
+      profileBio: document.getElementById("profileBio"),
+      socialRow: document.getElementById("socialRow"),
+      appsSectionTitle: document.getElementById("appsSectionTitle"),
+      appsCountBadge: document.getElementById("appsCountBadge"),
+      appsGrid: document.getElementById("appsGrid"),
+      footerText: document.getElementById("footerText"),
+      modalBackdrop: document.getElementById("modalBackdrop"),
+      modalPanel: document.getElementById("modalPanel"),
+      sheetHandle: document.getElementById("sheetHandle"),
+      modalHeader: document.getElementById("modalHeader"),
+      modalBody: document.getElementById("modalBody"),
+      modalIconWrap: document.getElementById("modalIconWrap"),
+      modalAppIcon: document.getElementById("modalAppIcon"),
+      modalIconFallback: document.getElementById("modalIconFallback"),
+      modalAppTitle: document.getElementById("modalAppTitle"),
+      modalCategoryBadge: document.getElementById("modalCategoryBadge"),
+      modalCloseBtn: document.getElementById("modalCloseBtn"),
+      modalAppDesc: document.getElementById("modalAppDesc"),
+      modalFeaturesHeading: document.getElementById("modalFeaturesHeading"),
+      modalFeaturesList: document.getElementById("modalFeaturesList"),
+      modalQrSection: document.getElementById("modalQrSection"),
+      mobileQrToggle: document.getElementById("mobileQrToggle"),
+      mobileQrToggleText: document.getElementById("mobileQrToggleText"),
+      modalQrBox: document.getElementById("modalQrBox"),
+      modalQrContainer: document.getElementById("modalQrContainer"),
+      modalQrCaption: document.getElementById("modalQrCaption"),
+      modalQrSubcaption: document.getElementById("modalQrSubcaption"),
+      modalPlayBtn: document.getElementById("modalPlayBtn"),
+      modalPlayLabel: document.getElementById("modalPlayLabel"),
+      modalShareBtn: document.getElementById("modalShareBtn"),
+      modalShareLabel: document.getElementById("modalShareLabel"),
+      modalCopyBtn: document.getElementById("modalCopyBtn"),
+      modalCopyLabel: document.getElementById("modalCopyLabel"),
+      toast: document.getElementById("toast"),
+      toastText: document.getElementById("toastText")
+    };
+
+    function detectInitialLang() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === "tr" || saved === "en") return saved;
+      } catch (_) {
+        /* localStorage erişimi kısıtlı ortamlarda sessizce devam et */
+      }
+      const browserLang = (navigator.language || navigator.userLanguage || "tr").toLowerCase();
+      return browserLang.startsWith("tr") ? "tr" : "en";
+    }
+
+    function saveLang(lang) {
+      try {
+        localStorage.setItem(STORAGE_KEY, lang);
+      } catch (_) {
+        /* Sessizce geç */
+      }
+    }
+
+    function getText(field, lang = currentLang) {
+      if (typeof field === "string") return field;
+      if (field && typeof field === "object") {
+        return field[lang] || field.tr || field.en || "";
+      }
+      return "";
+    }
+
+    function getInitials(name) {
+      const words = String(name || "")
+        .trim()
+        .split(/[^\p{L}\p{N}]+/u)
+        .filter(Boolean);
+      if (words.length === 0) return "?";
+      if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+      return (words[0][0] + words[1][0]).toUpperCase();
+    }
+
+    function hexToRgb(hex) {
+      const cleaned = String(hex || "#38BDF8").replace("#", "").trim();
+      const normalized = cleaned.length === 3
+        ? cleaned.split("").map((c) => c + c).join("")
+        : cleaned;
+      const num = parseInt(normalized, 16);
+      if (Number.isNaN(num)) return { r: 56, g: 189, b: 248 };
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function getContrastColor(hex) {
+      const { r, g, b } = hexToRgb(hex);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      return luminance > 0.52 ? "#041019" : "#F8FAFC";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /* =========================================================================
+       RENDER FONKSİYONLARI
+       ========================================================================= */
+    function renderProfile() {
+      const t = UI_STRINGS[currentLang];
+      const { profile, socials } = CONFIG;
+
+      document.documentElement.lang = currentLang;
+      document.title = t.pageTitle;
+      els.pageShareLabel.textContent = t.share;
+
+      els.profileName.textContent = profile.name;
+      els.profileHandle.textContent = profile.handle;
+      els.profileBio.textContent = getText(profile.bio);
+      els.footerText.textContent = getText(profile.footer);
+
+      els.avatarFallback.textContent = getInitials(profile.name);
+      if (profile.avatarUrl) {
+        if (els.profileAvatar.getAttribute("src") !== profile.avatarUrl) {
+          els.avatarInner.classList.remove("is-fallback");
+          els.profileAvatar.src = profile.avatarUrl;
+        }
+        els.profileAvatar.alt = profile.name;
+      } else {
+        els.avatarInner.classList.add("is-fallback");
+      }
+
+      els.socialRow.setAttribute("aria-label", t.socialNavLabel);
+      const activeSocials = socials.filter((item) => item.url && item.url.trim() !== "");
+      if (activeSocials.length === 0) {
+        els.socialRow.innerHTML = "";
+        els.socialRow.hidden = true;
+      } else {
+        els.socialRow.hidden = false;
+        els.socialRow.innerHTML = activeSocials.map((item) => {
+          const iconSvg = ICONS.socials[item.id] || ICONS.socials.link;
+          const label = escapeHtml(getText(item.label));
+          const isExternal = !item.url.startsWith("mailto:");
+          const attrs = isExternal ? `target="_blank" rel="noopener noreferrer"` : "";
+          return `
+            <a class="social-link" href="${escapeHtml(item.url)}" ${attrs} aria-label="${label}" title="${label}">
+              ${iconSvg}
+              <span>${label}</span>
+            </a>
+          `;
+        }).join("");
+      }
+
+      els.langBtns.forEach((btn) => {
+        const isActive = btn.dataset.lang === currentLang;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
+    function renderApps({ animate = false } = {}) {
+      const t = UI_STRINGS[currentLang];
+      els.appsSectionTitle.textContent = t.appsHeading;
+      els.appsCountBadge.textContent = t.appsCount(CONFIG.apps.length);
+
+      els.appsGrid.innerHTML = CONFIG.apps.map((app, index) => {
+        const name = escapeHtml(getText(app.name));
+        const category = escapeHtml(getText(app.category));
+        const shortDesc = escapeHtml(getText(app.shortDesc));
+        const tags = (app.tags && app.tags[currentLang]) || [];
+        const rgb = hexToRgb(app.accentColor);
+        const contrast = getContrastColor(app.accentColor);
+        const initials = escapeHtml(getInitials(getText(app.name)));
+        const animClass = animate ? " is-animated" : "";
+
+        const tagsHtml = tags
+          .map((tag) => `<span class="tag-pill">${escapeHtml(tag)}</span>`)
+          .join("");
+
+        return `
+          <article
+            class="app-card${animClass}"
+            data-app-id="${escapeHtml(app.id)}"
+            style="--card-index: ${index}; --accent: ${escapeHtml(app.accentColor)}; --accent-rgb: ${rgb.r}, ${rgb.g}, ${rgb.b}; --accent-contrast: ${contrast};"
+          >
+            <div class="card-top">
+              <div class="app-icon-wrap">
+                <img
+                  class="app-icon-img"
+                  src="${escapeHtml(app.iconUrl)}"
+                  alt="${name}"
+                  loading="lazy"
+                />
+                <span class="app-icon-fallback" aria-hidden="true">${initials}</span>
+              </div>
+              <span class="category-badge">${category}</span>
+            </div>
+
+            <h3 class="card-title">${name}</h3>
+            <p class="card-desc">${shortDesc}</p>
+
+            <div class="card-tags">${tagsHtml}</div>
+
+            <div class="card-actions">
+              <a
+                class="btn-play-primary"
+                href="${escapeHtml(app.playUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-direct-play="true"
+              >
+                ${ICONS.play}
+                <span>${escapeHtml(t.getOnPlay)}</span>
+              </a>
+              <button type="button" class="btn-details" data-open-modal="${escapeHtml(app.id)}">
+                <span>${escapeHtml(t.details)}</span>
+                ${ICONS.arrowRight}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      /* Görsel yükleme hatalarına karşı zarif fallback bağla */
+      els.appsGrid.querySelectorAll(".app-icon-img").forEach((img) => {
+        img.addEventListener("error", () => {
+          img.closest(".app-icon-wrap")?.classList.add("is-fallback");
+        }, { once: true });
+      });
+    }
+
+    /* =========================================================================
+       MODAL & QR KOD YÖNETİMİ
+       ========================================================================= */
+    function renderQrCode(url) {
+      if (typeof window.qrcode !== "function") {
+        els.modalQrSection.hidden = true;
+        els.modalQrContainer.innerHTML = "";
+        return;
+      }
+
+      try {
+        const qr = window.qrcode(0, "M");
+        qr.addData(url);
+        qr.make();
+        const svgMarkup = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+        els.modalQrContainer.innerHTML = svgMarkup;
+        els.modalQrSection.hidden = false;
+      } catch (_) {
+        els.modalQrSection.hidden = true;
+        els.modalQrContainer.innerHTML = "";
+      }
+    }
+
+    function updateMobileQrUI() {
+      const t = UI_STRINGS[currentLang];
+      els.modalQrBox.classList.toggle("is-visible-mobile", mobileQrOpen);
+      els.mobileQrToggle.setAttribute("aria-expanded", String(mobileQrOpen));
+      els.mobileQrToggleText.textContent = mobileQrOpen ? t.hideQr : t.showQr;
+    }
+
+    function populateModal(app) {
+      const t = UI_STRINGS[currentLang];
+      const name = getText(app.name);
+      const rgb = hexToRgb(app.accentColor);
+      const contrast = getContrastColor(app.accentColor);
+
+      els.modalPanel.style.setProperty("--accent", app.accentColor);
+      els.modalPanel.style.setProperty("--accent-rgb", `${rgb.r}, ${rgb.g}, ${rgb.b}`);
+      els.modalPanel.style.setProperty("--accent-contrast", contrast);
+
+      els.modalAppTitle.textContent = name;
+      els.modalCategoryBadge.textContent = getText(app.category);
+      els.modalCloseBtn.setAttribute("aria-label", t.close);
+      els.modalAppDesc.textContent = getText(app.fullDesc);
+      els.modalFeaturesHeading.textContent = t.featuresHeading;
+
+      els.modalIconFallback.textContent = getInitials(name);
+      els.modalIconWrap.classList.remove("is-fallback");
+      els.modalAppIcon.src = app.iconUrl;
+      els.modalAppIcon.alt = name;
+
+      const features = (app.features && app.features[currentLang]) || [];
+      els.modalFeaturesList.innerHTML = features
+        .map((feat) => `
+          <li class="feature-item">
+            <span class="feature-check" aria-hidden="true">${ICONS.check}</span>
+            <span>${escapeHtml(feat)}</span>
+          </li>
+        `).join("");
+
+      els.modalQrCaption.textContent = t.qrCaption;
+      els.modalQrSubcaption.textContent = t.qrSubcaption;
+      renderQrCode(app.playUrl);
+      updateMobileQrUI();
+
+      els.modalPlayBtn.href = app.playUrl;
+      els.modalPlayLabel.textContent = t.openOnPlay;
+      els.modalShareLabel.textContent = t.share;
+      els.modalCopyLabel.textContent = t.copyLink;
+    }
+
+    function getAppIdFromHash() {
+      const raw = (window.location.hash || "").replace(/^#/, "").trim();
+      if (!raw) return null;
+      const match = CONFIG.apps.find((a) => a.id === raw);
+      return match ? match.id : null;
+    }
+
+    function clearHashUrl() {
+      try {
+        const cleanUrl = window.location.pathname + window.location.search;
+        window.history.replaceState(null, "", cleanUrl);
+      } catch (_) {
+        /* Kısıtlı ortamlarda sessizce geç */
+      }
+    }
+
+    function getModalFocusableElements() {
+      const selector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      return Array.from(els.modalPanel.querySelectorAll(selector)).filter((el) => {
+        if (el.closest("[hidden]")) return false;
+        return el.offsetParent !== null;
+      });
+    }
+
+    function openModal(appId, { updateHistory = true } = {}) {
+      const app = CONFIG.apps.find((a) => a.id === appId);
+      if (!app) return;
+
+      const wasOpen = Boolean(activeAppId);
+      if (!wasOpen) {
+        lastFocusedElement = document.activeElement;
+      }
+
+      activeAppId = appId;
+      mobileQrOpen = false;
+      els.modalPanel.style.transition = "";
+      els.modalPanel.style.transform = "";
+      els.modalBody.scrollTop = 0;
+      populateModal(app);
+
+      document.body.classList.add("modal-open");
+      els.modalBackdrop.classList.add("is-open");
+      els.modalBackdrop.setAttribute("aria-hidden", "false");
+      els.modalCloseBtn.focus();
+
+      if (updateHistory && window.location.hash !== `#${appId}`) {
+        try {
+          window.history.pushState({ modalAppId: appId }, "", `#${appId}`);
+          pushedModalHistory = true;
+        } catch (_) {
+          pushedModalHistory = false;
+        }
+      }
+    }
+
+    function closeModal({ fromHistory = false } = {}) {
+      if (!activeAppId) return;
+      activeAppId = null;
+      mobileQrOpen = false;
+      els.modalPanel.style.transition = "";
+      els.modalPanel.style.transform = "";
+      document.body.classList.remove("modal-open");
+      els.modalBackdrop.classList.remove("is-open");
+      els.modalBackdrop.setAttribute("aria-hidden", "true");
+
+      if (!fromHistory) {
+        if (pushedModalHistory) {
+          pushedModalHistory = false;
+          try {
+            window.history.back();
+          } catch (_) {
+            clearHashUrl();
+          }
+        } else if (getAppIdFromHash()) {
+          clearHashUrl();
+        }
+      } else {
+        pushedModalHistory = false;
+      }
+
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+      }
+    }
+
+    function syncModalWithHash() {
+      const hashAppId = getAppIdFromHash();
+      if (hashAppId && activeAppId !== hashAppId) {
+        openModal(hashAppId, { updateHistory: false });
+      } else if (!hashAppId && activeAppId) {
+        closeModal({ fromHistory: true });
+      }
+    }
+
+    /* =========================================================================
+       PAYLAŞIM, KOPYALAMA & TOAST
+       ========================================================================= */
+    function showToast(message) {
+      els.toastText.textContent = message;
+      els.toast.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toast.classList.remove("is-visible");
+      }, 2100);
+    }
+
+    async function copyToClipboard(text) {
+      const t = UI_STRINGS[currentLang];
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast(t.copiedToast);
+          return;
+        }
+      } catch (_) {
+        /* Fallback yöntemine geç */
+      }
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      textarea.style.pointerEvents = "none";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(t.copiedToast);
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    async function shareLink({ title, text, url }) {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      await copyToClipboard(url);
+    }
+
+    function setLanguage(lang) {
+      if (lang !== "tr" && lang !== "en") return;
+      currentLang = lang;
+      saveLang(lang);
+      renderProfile();
+      renderApps({ animate: false });
+      if (activeAppId) {
+        const app = CONFIG.apps.find((a) => a.id === activeAppId);
+        if (app) populateModal(app);
+      }
+    }
+
+    /* =========================================================================
+       OLAY DİNLEYİCİLERİ (EVENT LISTENERS)
+       ========================================================================= */
+    els.profileAvatar.addEventListener("error", () => {
+      els.avatarInner.classList.add("is-fallback");
+    });
+
+    els.modalAppIcon.addEventListener("error", () => {
+      els.modalIconWrap.classList.add("is-fallback");
+    });
+
+    els.langBtns.forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    els.pageShareBtn.addEventListener("click", () => {
+      const t = UI_STRINGS[currentLang];
+      const shareUrl = window.location.href.startsWith("http")
+        ? window.location.href
+        : (CONFIG.socials[0]?.url || "https://play.google.com/store/apps/dev?id=5963432480792324022");
+      shareLink({
+        title: t.pageTitle,
+        text: t.sharePageText,
+        url: shareUrl
+      });
+    });
+
+    /* Kart tıklamaları ve doğrudan Google Play butonu ayrımı */
+    els.appsGrid.addEventListener("click", (event) => {
+      const directPlay = event.target.closest("[data-direct-play]");
+      if (directPlay) {
+        event.stopPropagation();
+        return;
+      }
+
+      const card = event.target.closest(".app-card");
+      if (card && card.dataset.appId) {
+        openModal(card.dataset.appId);
+      }
+    });
+
+    els.modalCloseBtn.addEventListener("click", () => closeModal());
+
+    els.modalBackdrop.addEventListener("click", (event) => {
+      if (event.target === els.modalBackdrop) {
+        closeModal();
+      }
+    });
+
+    /* ESC ile kapatma ve Modal Focus Trap */
+    document.addEventListener("keydown", (event) => {
+      if (!activeAppId) return;
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusables = getModalFocusableElements();
+        if (focusables.length === 0) {
+          event.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey) {
+          if (document.activeElement === first || !els.modalPanel.contains(document.activeElement)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !els.modalPanel.contains(document.activeElement)) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    /* Tarayıcı geri tuşu ve URL hash değişimi senkronizasyonu */
+    window.addEventListener("popstate", syncModalWithHash);
+    window.addEventListener("hashchange", syncModalWithHash);
+
+    /* Mobilde aşağı kaydırarak modal kapatma (Swipe-to-Close) */
+    (function initModalSwipeToClose() {
+      let swipeActive = false;
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let currentDeltaY = 0;
+      let startTime = 0;
+
+      function isMobileViewport() {
+        return window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
+      }
+
+      function canStartSwipe(target) {
+        if (els.sheetHandle.contains(target) || els.modalHeader.contains(target)) {
+          return true;
+        }
+        if (els.modalBody.contains(target) && els.modalBody.scrollTop <= 0) {
+          return true;
+        }
+        return false;
+      }
+
+      els.modalPanel.addEventListener("touchstart", (event) => {
+        if (!activeAppId || !isMobileViewport() || event.touches.length !== 1) return;
+        if (!canStartSwipe(event.target)) return;
+
+        const touch = event.touches[0];
+        swipeActive = true;
+        dragging = false;
+        startX = touch.clientX;
+        startY = touch.clientY;
+        currentDeltaY = 0;
+        startTime = Date.now();
+      }, { passive: true });
+
+      els.modalPanel.addEventListener("touchmove", (event) => {
+        if (!swipeActive || !activeAppId || event.touches.length !== 1) return;
+
+        const touch = event.touches[0];
+        const deltaX = touch.clientX - startX;
+        const deltaY = touch.clientY - startY;
+
+        if (!dragging) {
+          if (deltaY < 0 || Math.abs(deltaX) > Math.abs(deltaY)) {
+            swipeActive = false;
+            return;
+          }
+          if (deltaY > 6) {
+            dragging = true;
+            els.modalPanel.style.transition = "none";
+          }
+        }
+
+        if (dragging && deltaY > 0) {
+          event.preventDefault();
+          currentDeltaY = deltaY;
+          els.modalPanel.style.transform = `translateY(${deltaY}px)`;
+        }
+      }, { passive: false });
+
+      function finishSwipe() {
+        if (!swipeActive) return;
+        swipeActive = false;
+
+        if (!dragging) return;
+        dragging = false;
+
+        const elapsed = Math.max(Date.now() - startTime, 1);
+        const velocity = currentDeltaY / elapsed;
+        els.modalPanel.style.transition = "";
+        els.modalPanel.style.transform = "";
+
+        if (currentDeltaY > 90 || (currentDeltaY > 40 && velocity > 0.45)) {
+          closeModal();
+        }
+        currentDeltaY = 0;
+      }
+
+      els.modalPanel.addEventListener("touchend", finishSwipe, { passive: true });
+      els.modalPanel.addEventListener("touchcancel", finishSwipe, { passive: true });
+    })();
+
+    els.mobileQrToggle.addEventListener("click", () => {
+      mobileQrOpen = !mobileQrOpen;
+      updateMobileQrUI();
+    });
+
+    els.modalShareBtn.addEventListener("click", () => {
+      const app = CONFIG.apps.find((a) => a.id === activeAppId);
+      if (!app) return;
+      shareLink({
+        title: getText(app.name),
+        text: getText(app.shortDesc),
+        url: app.playUrl
+      });
+    });
+
+    els.modalCopyBtn.addEventListener("click", () => {
+      const app = CONFIG.apps.find((a) => a.id === activeAppId);
+      if (!app) return;
+      copyToClipboard(app.playUrl);
+    });
+
+    /* Kart içi fare takipli parıltı (spotlight) */
+    els.appsGrid.addEventListener("pointermove", (event) => {
+      const card = event.target.closest(".app-card");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+      card.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
+    });
+
+    /* Hafif yüzen arka plan parçacıkları (prefers-reduced-motion uyumlu) */
+    function initBackgroundParticles() {
+      const canvas = document.getElementById("bgParticles");
+      if (!canvas || !canvas.getContext) return;
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reducedMotion) return;
+
+      const ctx = canvas.getContext("2d");
+      const colors = [
+        "rgba(56, 189, 248, ",
+        "rgba(16, 185, 129, ",
+        "rgba(245, 158, 11, ",
+        "rgba(203, 213, 225, "
+      ];
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      let rafId = null;
+      let lastFrame = 0;
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+
+        const count = width < 768 ? 16 : 28;
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 0.9 + Math.random() * 1.6,
+          vx: (Math.random() - 0.5) * 0.36,
+          vy: -(0.18 + Math.random() * 0.42),
+          alpha: 0.14 + Math.random() * 0.34,
+          phase: Math.random() * Math.PI * 2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+      }
+
+      function tick(now) {
+        rafId = window.requestAnimationFrame(tick);
+        if (document.body.classList.contains("modal-open")) return;
+        if (now - lastFrame < 32) return;
+        lastFrame = now;
+
+        ctx.clearRect(0, 0, width, height);
+        const t = now * 0.0012;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -12) {
+            p.y = height + 12;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -12) p.x = width + 12;
+          if (p.x > width + 12) p.x = -12;
+
+          const twinkle = 0.65 + 0.35 * Math.sin(t + p.phase);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `${p.color}${(p.alpha * twinkle).toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!document.hidden && !rafId) {
+          rafId = window.requestAnimationFrame(tick);
+        }
+      });
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    /* İlk açılış render */
+    renderProfile();
+    renderApps({ animate: true });
+    initBackgroundParticles();
+
+    /* URL hash deep-link kontrolü (#namazvakti, #oduck, #mangala) */
+    const initialHashAppId = getAppIdFromHash();
+    if (initialHashAppId) {
+      openModal(initialHashAppId, { updateHistory: false });
+    }
+  </script>
+</body>
+</html>
